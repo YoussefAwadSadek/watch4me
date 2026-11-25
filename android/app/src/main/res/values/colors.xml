@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- watch4me velvet, matches AppColors.background -->
+    <color name="launch_background">#1A0B12</color>
+</resources>
