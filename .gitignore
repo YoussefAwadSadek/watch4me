@@ -43,3 +43,9 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Firebase config for your own project (contains your API key)
+android/app/google-services.json
+
+# Local test credentials
+test-account.local.md

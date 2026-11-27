@@ -9,7 +9,7 @@ plugins {
 }
 
 android {
-    namespace = "com.watch4me.app"
+    namespace = "com.watch4me"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -24,7 +24,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.watch4me.app"
+        applicationId = "com.watch4me"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = 24

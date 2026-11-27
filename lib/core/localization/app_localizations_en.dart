@@ -39,11 +39,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get findYourNextFavoriteMovieHere =>
-      'Find Your Next\n Favorite Movie Here';
+      'Find your next favorite movie here';
 
   @override
   String get findYourNextFavoriteMovieHereDescription =>
-      'Get access to a huge library of movies\n to suit all tastes. You will surely like it.';
+      'Get access to a huge library of movies to suit every taste.';
 
   @override
   String get discoverMovies => 'Discover movies';

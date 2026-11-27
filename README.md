@@ -24,7 +24,10 @@ connected, the app opens on a "Connect Firebase" screen instead of crashing.
 1. Create a project at [console.firebase.google.com](https://console.firebase.google.com).
 2. In **Authentication → Sign-in method**, turn on **Email/Password** and
    **Google**.
-3. Create a **Cloud Firestore** database.
+3. Create a **Cloud Firestore** database, then paste the rules from
+   `firestore.rules` into **Firestore → Rules** and publish them. They let
+   each signed-in user read and write only their own `users/{uid}` data.
+   Without a database, sign-up hangs on its spinner.
 4. Install the FlutterFire CLI once: `dart pub global activate flutterfire_cli`
 5. In this folder run `flutterfire configure` and pick your project. It
    writes `lib/firebase_options.dart`, `android/app/google-services.json` and
@@ -34,7 +37,7 @@ connected, the app opens on a "Connect Firebase" screen instead of crashing.
 7. For Google sign-in on iOS, add the `REVERSED_CLIENT_ID` from
    `GoogleService-Info.plist` as a URL scheme in `ios/Runner/Info.plist`.
 
-The app IDs are `com.watch4me.app` (Android, iOS and macOS). Register the
+The app IDs are `com.watch4me` (Android, iOS and macOS). Register the
 same IDs in Firebase, or change them in the platform folders.
 
 Android builds need `android/app/google-services.json`, because the Google

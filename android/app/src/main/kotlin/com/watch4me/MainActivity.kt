@@ -1,4 +1,4 @@
-package com.watch4me.app
+package com.watch4me
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -29,7 +29,14 @@ class AuthRemoteDataSource {
       avatarIndex: avatarIndex,
     );
 
-    await firestore.collection('users').doc(user.uid).set(user.toFirestore());
+    try {
+      await firestore.collection('users').doc(user.uid).set(user.toFirestore());
+    } catch (_) {
+      // Don't leave a login without a profile: remove the new account so
+      // signing up again with the same email works.
+      await result.user?.delete();
+      rethrow;
+    }
   }
 
   Future<void> login({required String email, required String password}) async {

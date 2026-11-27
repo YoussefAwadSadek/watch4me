@@ -42,11 +42,14 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
     } else {
       // if is delete is false this is meaning that the user click on update button.
       //and send the updated data to firestore
-      await userRef.update({
+      // merge: creates the profile if it is missing (for example when the
+      // profile write failed during sign-up) instead of failing like update.
+      await userRef.set({
         'name': name ?? '',
+        'email': user.email ?? '',
         'phone': phone ?? '',
         'avatarIndex': avatarIndex ?? 0,
-      });
+      }, SetOptions(merge: true));
       if (name != null) {
         await user.updateDisplayName(name);
       }
@@ -90,7 +93,10 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
   Future<UserEntity> getUserData() async {
     final doc =
         await firestore.collection('users').doc(auth.currentUser?.uid).get();
-    final data = doc.data()!;
+    // A missing profile shows as empty instead of crashing; saving from
+    // Edit profile creates it.
+    final data = doc.data() ??
+        <String, dynamic>{'name': auth.currentUser?.displayName ?? ''};
     return UserEntity(
       name: data['name'] ?? '',
       phone: data['phone'] ?? '',
