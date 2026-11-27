@@ -30,6 +30,8 @@ class MovieCard extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
+            // Placeholder while the poster downloads.
+            const ColoredBox(color: AppColors.surface),
             Image.network(
               movie.largeCoverImage,
               fit: BoxFit.cover,

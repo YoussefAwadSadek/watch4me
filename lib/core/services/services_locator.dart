@@ -1,4 +1,5 @@
 import 'package:get_it/get_it.dart';
+import 'package:watch4me/features/movies/ui/screens/genre_movies/cubit/genre_movies_cubit.dart';
 import 'package:watch4me/features/movie_details/domain/usecase/add_bookmark_usecase.dart';
 import 'package:watch4me/features/movie_details/domain/usecase/is_bookmarked_usecase.dart';
 import 'package:watch4me/features/movie_details/domain/usecase/remove_bookmark_usecase.dart';
@@ -92,6 +93,10 @@ void servicesLocator() {
 
   getIt.registerLazySingleton<GetMoviesUseCase>(
     () => GetMoviesUseCase(getIt()),
+  );
+
+  getIt.registerFactory<GenreMoviesCubit>(
+    () => GenreMoviesCubit(getIt()),
   );
 
   getIt.registerFactory<HomeCubit>(

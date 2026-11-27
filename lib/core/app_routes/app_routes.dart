@@ -8,6 +8,8 @@ import 'package:watch4me/features/auth/ui/screens/register_screen.dart';
 import 'package:watch4me/features/movies/ui/screens/main_tab/tabs/home_tab/cubit/home_cubit.dart';
 import 'package:watch4me/features/movies/ui/screens/home_screen.dart';
 import 'package:watch4me/features/movies/ui/screens/main_tab/main_layout_screen.dart';
+import 'package:watch4me/features/movies/ui/screens/genre_movies/cubit/genre_movies_cubit.dart';
+import 'package:watch4me/features/movies/ui/screens/genre_movies/genre_movies_screen.dart';
 import 'package:watch4me/features/onboarding/ui/screens/onboarding1_screen.dart';
 import 'package:watch4me/features/onboarding/ui/screens/onboarding2_screen.dart';
 import 'package:watch4me/features/onboarding/ui/screens/onboarding3_screen.dart';
@@ -63,6 +65,15 @@ class AppRoutes {
 
   static Route mainLayout() =>
       MaterialPageRoute(builder: (_) => const MainLayoutScreen());
+
+  /// "See more" on Home: every movie in [genre] (API genre name).
+  static Route genreMovies({required String genre, required String title}) =>
+      MaterialPageRoute(
+        builder: (_) => BlocProvider(
+          create: (_) => getIt<GenreMoviesCubit>()..load(genre),
+          child: GenreMoviesScreen(genre: genre, title: title),
+        ),
+      );
 
   static Route movieDetails(int movieId) => MaterialPageRoute(
         builder: (_) => BlocProvider(

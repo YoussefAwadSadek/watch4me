@@ -9,10 +9,14 @@ class GetMoviesUseCase {
   Future<List<MovieEntity>> call({
     String? query,
     String? genre,
+    int? page,
+    int? limit,
   }) {
     return repository.getMovies(
       query: query,
       genre: genre,
+      page: page,
+      limit: limit,
     );
   }
 }

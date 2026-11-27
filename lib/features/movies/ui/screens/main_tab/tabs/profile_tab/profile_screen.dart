@@ -66,7 +66,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       child: DefaultTabController(
         length: 2,
         child: Scaffold(
-          backgroundColor: AppColors.black,
+          backgroundColor: AppColors.background,
           extendBody: true,
           body: SafeArea(
             bottom: false,
@@ -116,8 +116,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Widget buildHeader() {
     return Container(
-      color: AppColors.grey,
-      padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
+      color: AppColors.surface,
+      padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
       child: Column(
         children: [
           Row(
@@ -127,28 +127,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 bloc: cubit,
                 builder: (context, state) {
                   final user = state is ProfileSuccess ? state.user : null;
+                  final name = user?.name ?? '';
                   return SizedBox(
-                    width: 118,
+                    width: 112,
                     child: Column(
                       children: [
-                        CircleAvatar(
-                          radius: 59,
-                          backgroundColor: Colors.transparent,
-                          backgroundImage: user == null
-                              ? null
-                              : AssetImage(
-                                  AppAssets.allAvatars[user.avatarIndex]),
-                        ),
+                        buildAvatar(user?.avatarIndex),
                         const SizedBox(height: 12),
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            user?.name ?? '',
-                            style: const TextStyle(
-                              color: AppColors.white,
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                            ),
+                        Text(
+                          name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: AppColors.white,
+                            fontSize: 17,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       ],
@@ -156,29 +150,33 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   );
                 },
               ),
+              const SizedBox(width: 16),
               Expanded(
                 child: BlocBuilder<ProfileCubit, ProfileState>(
                   bloc: listsCubit,
                   buildWhen: (_, state) =>
                       state is ProfileWishlistAndHistoryLoaded,
                   builder: (context, state) {
-                    final count = state is ProfileWishlistAndHistoryLoaded
-                        ? state.wishlist.length
-                        : 0;
-                    return buildStatItem('$count', 'Wish List');
-                  },
-                ),
-              ),
-              Expanded(
-                child: BlocBuilder<ProfileCubit, ProfileState>(
-                  bloc: listsCubit,
-                  buildWhen: (_, state) =>
-                      state is ProfileWishlistAndHistoryLoaded,
-                  builder: (context, state) {
-                    final count = state is ProfileWishlistAndHistoryLoaded
-                        ? state.history.length
-                        : 0;
-                    return buildStatItem('$count', 'History');
+                    final loaded = state is ProfileWishlistAndHistoryLoaded;
+                    return Row(
+                      children: [
+                        Expanded(
+                          child: buildStatItem(
+                            loaded ? '${state.wishlist.length}' : '0',
+                            'Wish list',
+                            Icons.bookmark_rounded,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: buildStatItem(
+                            loaded ? '${state.history.length}' : '0',
+                            'History',
+                            Icons.history_rounded,
+                          ),
+                        ),
+                      ],
+                    );
                   },
                 ),
               ),
@@ -188,11 +186,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
           Row(
             children: [
               Expanded(
-                flex: 2,
+                flex: 3,
                 child: buildButton(
                   text: 'Edit profile',
-                  color: AppColors.yellow,
-                  textColor: AppColors.onPrimary,
+                  icon: Icons.edit_rounded,
                   onPressed: () async {
                     await Navigator.push(context, AppRoutes.updateProfile());
                     cubit.fetchUserData();
@@ -201,11 +198,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               const SizedBox(width: 12),
               Expanded(
+                flex: 2,
                 child: buildButton(
                   text: 'Log out',
-                  color: AppColors.red,
-                  textColor: AppColors.onPrimary,
                   icon: Icons.logout_rounded,
+                  isOutlined: true,
                   onPressed: logout,
                 ),
               ),
@@ -216,66 +213,123 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
+  /// The chosen avatar inside a blush ring; a person icon while loading.
+  Widget buildAvatar(int? avatarIndex) {
+    final hasAvatar = avatarIndex != null &&
+        avatarIndex >= 0 &&
+        avatarIndex < AppAssets.allAvatars.length;
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: AppColors.primary, width: 2.5),
+      ),
+      child: CircleAvatar(
+        radius: 44,
+        backgroundColor: AppColors.field,
+        backgroundImage:
+            hasAvatar ? AssetImage(AppAssets.allAvatars[avatarIndex]) : null,
+        child: hasAvatar
+            ? null
+            : const Icon(
+                Icons.person_rounded,
+                color: AppColors.muted,
+                size: 40,
+              ),
+      ),
+    );
+  }
+
   Future<void> logout() async {
     await getIt<LogoutUsecase>()();
     if (!mounted) return;
     Navigator.of(context).pushAndRemoveUntil(AppRoutes.login(), (_) => false);
   }
 
-  Widget buildStatItem(String number, String label) {
-    return Column(
-      children: [
-        Text(
-          number,
-          style: const TextStyle(
-            color: AppColors.white,
-            fontSize: 36,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        const SizedBox(height: 8),
-        // FittedBox makes the text smaller on small phones instead of overflowing
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(
-            label,
+  Widget buildStatItem(String number, String label, IconData icon) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
+      decoration: BoxDecoration(
+        color: AppColors.field,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        children: [
+          Text(
+            number,
             style: const TextStyle(
               color: AppColors.white,
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
+              fontSize: 26,
+              fontWeight: FontWeight.w600,
+              height: 1.1,
             ),
           ),
-        ),
-      ],
+          const SizedBox(height: 6),
+          // FittedBox shrinks the label on small phones instead of overflowing.
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, size: 14, color: AppColors.primary),
+                const SizedBox(width: 4),
+                Text(
+                  label,
+                  style: const TextStyle(color: AppColors.muted, fontSize: 13),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 
+  /// Filled blush for the main action; [isOutlined] for the secondary one.
   Widget buildButton({
     required String text,
-    required Color color,
-    required Color textColor,
     required VoidCallback onPressed,
     IconData? icon,
+    bool isOutlined = false,
   }) {
+    final foreground = isOutlined ? AppColors.error : AppColors.onPrimary;
     return SizedBox(
-      height: 56,
+      height: 48,
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: color,
-          foregroundColor: textColor,
+          backgroundColor:
+              isOutlined ? AppColors.transparent : AppColors.primary,
+          foregroundColor: foreground,
+          overlayColor: foreground,
+          shadowColor: AppColors.transparent,
           elevation: 0,
-          padding: const EdgeInsets.symmetric(horizontal: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(15),
+            borderRadius: BorderRadius.circular(14),
+            side: isOutlined
+                ? const BorderSide(color: AppColors.stroke, width: 1.5)
+                : BorderSide.none,
           ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(text, style: const TextStyle(fontSize: 20)),
-            if (icon != null) const SizedBox(width: 8),
-            if (icon != null) Icon(icon),
+            if (icon != null) ...[
+              Icon(icon, size: 18),
+              const SizedBox(width: 8),
+            ],
+            Flexible(
+              child: Text(
+                text,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -291,24 +345,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
           selectedTab = index;
         });
       },
-      indicatorColor: AppColors.yellow,
-      indicatorWeight: 3,
+      indicatorColor: AppColors.primary,
+      indicatorWeight: 2.5,
       indicatorSize: TabBarIndicatorSize.tab,
-      dividerColor: Colors.transparent,
-      labelColor: AppColors.white,
-      unselectedLabelColor: AppColors.white,
-      labelStyle: const TextStyle(fontSize: 20),
+      dividerColor: AppColors.stroke,
+      labelColor: AppColors.primary,
+      unselectedLabelColor: AppColors.muted,
+      labelStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+      unselectedLabelStyle: const TextStyle(fontSize: 15),
       tabs: const [
         Tab(
-          icon: Icon(
-            Icons.format_list_bulleted_rounded,
-            color: AppColors.yellow,
-            size: 30,
-          ),
-          text: 'Watch List',
+          height: 64,
+          icon: Icon(Icons.bookmarks_rounded, size: 22),
+          text: 'Wish list',
         ),
         Tab(
-          icon: Icon(Icons.folder_rounded, color: AppColors.yellow, size: 30),
+          height: 64,
+          icon: Icon(Icons.history_rounded, size: 22),
           text: 'History',
         ),
       ],

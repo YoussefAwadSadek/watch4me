@@ -30,24 +30,33 @@ class SectionHeader extends StatelessWidget {
             ),
           ),
           if (onSeeMoreTap != null)
-            GestureDetector(
+            // InkWell with padding: a finger-sized target, plus press feedback.
+            InkWell(
               onTap: onSeeMoreTap,
-              child: Row(
-                children: [
-                  Text(
-                    l10n != null ? l10n.seeMore : 'See More ',
-                    style: const TextStyle(
-                      color: AppColors.starYellow,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
+              borderRadius: BorderRadius.circular(12),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 10,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      l10n != null ? l10n.seeMore : 'See more ',
+                      style: const TextStyle(
+                        color: AppColors.primary,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                  ),
-                  const Icon(
-                    Icons.arrow_forward_ios,
-                    size: 12,
-                    color: AppColors.starYellow,
-                  ),
-                ],
+                    const Icon(
+                      Icons.arrow_forward_ios,
+                      size: 12,
+                      color: AppColors.primary,
+                    ),
+                  ],
+                ),
               ),
             ),
         ],

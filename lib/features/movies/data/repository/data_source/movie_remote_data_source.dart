@@ -11,12 +11,16 @@ class MovieRemoteDataSource {
   Future<List<MovieModel>> getMovies({
     String? query,
     String? genre,
+    int? page,
+    int? limit,
   }) async {
     final response = await apiManager.getRequest(
       ApiConstants.listMovies,
       queryParameters: {
         if (query != null && query.isNotEmpty) 'query_term': query,
         if (genre != null && genre.isNotEmpty) 'genre': genre,
+        if (page != null) 'page': '$page',
+        if (limit != null) 'limit': '$limit',
       },
     );
 

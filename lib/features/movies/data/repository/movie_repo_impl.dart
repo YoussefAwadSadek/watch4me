@@ -11,10 +11,14 @@ class MovieRepositoryImpl implements MovieRepository {
   Future<List<MovieEntity>> getMovies({
     String? query,
     String? genre,
+    int? page,
+    int? limit,
   }) {
     return remoteDataSource.getMovies(
       query: query,
       genre: genre,
+      page: page,
+      limit: limit,
     );
   }
 }

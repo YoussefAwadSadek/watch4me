@@ -226,7 +226,13 @@ class _HomeTabBodyState extends State<HomeTabBody> {
               const SizedBox(height: 20),
               SectionHeader(
                 title: 'Action',
-                onSeeMoreTap: () {},
+                onSeeMoreTap: () => Navigator.push(
+                  context,
+                  AppRoutes.genreMovies(
+                    genre: 'action',
+                    title: 'Action',
+                  ),
+                ),
               ),
               const SizedBox(height: 12),
               MoviesHorizontalList(
@@ -235,7 +241,13 @@ class _HomeTabBodyState extends State<HomeTabBody> {
               const SizedBox(height: 24),
               SectionHeader(
                 title: 'Romance',
-                onSeeMoreTap: () {},
+                onSeeMoreTap: () => Navigator.push(
+                  context,
+                  AppRoutes.genreMovies(
+                    genre: 'romance',
+                    title: 'Romance',
+                  ),
+                ),
               ),
               const SizedBox(height: 12),
               MoviesHorizontalList(
@@ -244,7 +256,13 @@ class _HomeTabBodyState extends State<HomeTabBody> {
               const SizedBox(height: 24),
               SectionHeader(
                 title: 'Drama',
-                onSeeMoreTap: () {},
+                onSeeMoreTap: () => Navigator.push(
+                  context,
+                  AppRoutes.genreMovies(
+                    genre: 'drama',
+                    title: 'Drama',
+                  ),
+                ),
               ),
               const SizedBox(height: 12),
               MoviesHorizontalList(
@@ -253,7 +271,13 @@ class _HomeTabBodyState extends State<HomeTabBody> {
               const SizedBox(height: 24),
               SectionHeader(
                 title: 'Horror',
-                onSeeMoreTap: () {},
+                onSeeMoreTap: () => Navigator.push(
+                  context,
+                  AppRoutes.genreMovies(
+                    genre: 'horror',
+                    title: 'Horror',
+                  ),
+                ),
               ),
               const SizedBox(height: 12),
               MoviesHorizontalList(
