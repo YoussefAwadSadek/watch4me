@@ -65,7 +65,8 @@ The look is a velvet screening room lit by a warm projector glow.
 
 Text is set in [Readex Pro](https://fonts.google.com/specimen/Readex+Pro)
 (Regular, Medium, SemiBold, Bold), bundled in `assets/fonts` under the SIL
-Open Font License. It covers both Latin and Arabic.
+Open Font License (`assets/fonts/OFL.txt`, also listed on the app's
+licenses page). It covers both Latin and Arabic.
 
 ## Project structure
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:watch4me/core/cubit/app_cubit.dart';
@@ -16,6 +17,12 @@ void main() {
     );
 
     expect(find.text('Connect Firebase to sign in'), findsOneWidget);
+  });
+
+  test('The bundled font license is packaged as an asset', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final license = await rootBundle.loadString('assets/fonts/OFL.txt');
+    expect(license, contains('SIL OPEN FONT LICENSE Version 1.1'));
   });
 
   testWidgets('CustomButton shows its label and handles taps', (tester) async {

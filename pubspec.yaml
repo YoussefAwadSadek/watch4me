@@ -94,6 +94,7 @@ flutter:
     - assets/home_tab_images/
     - assets/profile_images/Empty 1.png
     - assets/profile_images/gamer (1).png
+    - assets/fonts/OFL.txt
   fonts:
     - family: ReadexPro
       fonts:
