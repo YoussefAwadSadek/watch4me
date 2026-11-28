@@ -10,6 +10,7 @@ import 'package:watch4me/features/movies/ui/screens/main_tab/tabs/profile_tab/cu
 import 'package:watch4me/features/movies/ui/screens/main_tab/tabs/profile_tab/cubit/profile_state.dart';
 import 'package:watch4me/core/widgets/custom_button.dart';
 import 'package:watch4me/core/widgets/custom_text_field.dart';
+import 'package:watch4me/core/widgets/language_toggle.dart';
 
 class UpdateProfileScreen extends StatefulWidget {
   const UpdateProfileScreen({super.key});
@@ -209,7 +210,27 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                           child: Text(l10n.resetPassword,
                               style: AppStyles.bodyStyle),
                         ),
-                        const SizedBox(height: 260),
+                        const SizedBox(height: 12),
+                        // Language can also be changed after signing in.
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 8),
+                          decoration: BoxDecoration(
+                            color: AppColors.darkBackground,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Text(l10n.language,
+                                    style: AppStyles.bodyStyle),
+                              ),
+                              const AppLanguageToggle(),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 190),
                         CustomButton(
                           backgroundColor: AppColors.red,
                           onPressed: () {

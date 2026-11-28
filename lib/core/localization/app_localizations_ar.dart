@@ -199,4 +199,99 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get profileScreen => 'الملف الشخصي';
+
+  // Added for watch4me screens.
+  @override
+  String get sectionAction => 'أكشن';
+
+  @override
+  String get sectionRomance => 'رومانسي';
+
+  @override
+  String get sectionDrama => 'دراما';
+
+  @override
+  String get sectionHorror => 'رعب';
+
+  @override
+  String get tagline => 'أفلام مختارة لك.';
+
+  @override
+  String get wishList => 'قائمة الرغبات';
+
+  @override
+  String get history => 'السجل';
+
+  @override
+  String get editProfile => 'تعديل الملف الشخصي';
+
+  @override
+  String get logOut => 'خروج';
+
+  @override
+  String get noHistoryYet => 'لا يوجد سجل بعد';
+
+  @override
+  String get logInToSaveWishList => 'سجّل الدخول لحفظ الأفلام في قائمة رغباتك';
+
+  @override
+  String get addedToWishList => 'تمت الإضافة إلى قائمة رغباتك';
+
+  @override
+  String get removedFromWishList => 'تمت الإزالة من قائمة رغباتك';
+
+  @override
+  String get wishListUpdateFailed => 'تعذّر تحديث قائمة رغباتك. حاول مرة أخرى.';
+
+  @override
+  String get addToWishList => 'إضافة إلى قائمة الرغبات';
+
+  @override
+  String get removeFromWishList => 'إزالة من قائمة الرغبات';
+
+  @override
+  String get moviesLoadFailed =>
+      'تعذّر تحميل الأفلام. تحقّق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get tryAgain => 'حاول مرة أخرى';
+
+  @override
+  String get noMoviesInGenre => 'لا توجد أفلام في هذا التصنيف بعد.';
+
+  @override
+  String get noTrailer => 'لا يتوفر إعلان لهذا الفيلم';
+
+  @override
+  String get watch => 'شاهد';
+
+  @override
+  String get showPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get hidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get search => 'بحث';
+
+  @override
+  String get screenshots => 'لقطات من الفيلم';
+
+  @override
+  String get similar => 'أفلام مشابهة';
+
+  @override
+  String get summary => 'القصة';
+
+  @override
+  String get cast => 'طاقم التمثيل';
+
+  @override
+  String get genres => 'التصنيفات';
+
+  @override
+  String castName(String value) => 'الاسم: $value';
+
+  @override
+  String castCharacter(String value) => 'الدور: $value';
 }

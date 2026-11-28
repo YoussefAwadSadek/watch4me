@@ -21,12 +21,13 @@ void main() async {
   });
 
   final firebaseReady = await _initFirebase();
+  final locale = await AppCubit.savedLocale();
 
   servicesLocator();
 
   runApp(
     BlocProvider(
-      create: (_) => AppCubit(),
+      create: (_) => AppCubit(locale: locale),
       child: Watch4meApp(firebaseReady: firebaseReady),
     ),
   );

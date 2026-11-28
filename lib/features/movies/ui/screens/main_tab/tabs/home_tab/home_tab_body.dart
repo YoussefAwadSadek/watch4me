@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:watch4me/core/localization/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:watch4me/core/theme/app_colors.dart';
 import 'package:watch4me/core/app_routes/app_routes.dart';
@@ -225,12 +226,12 @@ class _HomeTabBodyState extends State<HomeTabBody> {
               ),
               const SizedBox(height: 20),
               SectionHeader(
-                title: 'Action',
+                title: AppLocalizations.of(context)!.sectionAction,
                 onSeeMoreTap: () => Navigator.push(
                   context,
                   AppRoutes.genreMovies(
                     genre: 'action',
-                    title: 'Action',
+                    title: AppLocalizations.of(context)!.sectionAction,
                   ),
                 ),
               ),
@@ -240,12 +241,12 @@ class _HomeTabBodyState extends State<HomeTabBody> {
               ),
               const SizedBox(height: 24),
               SectionHeader(
-                title: 'Romance',
+                title: AppLocalizations.of(context)!.sectionRomance,
                 onSeeMoreTap: () => Navigator.push(
                   context,
                   AppRoutes.genreMovies(
                     genre: 'romance',
-                    title: 'Romance',
+                    title: AppLocalizations.of(context)!.sectionRomance,
                   ),
                 ),
               ),
@@ -255,12 +256,12 @@ class _HomeTabBodyState extends State<HomeTabBody> {
               ),
               const SizedBox(height: 24),
               SectionHeader(
-                title: 'Drama',
+                title: AppLocalizations.of(context)!.sectionDrama,
                 onSeeMoreTap: () => Navigator.push(
                   context,
                   AppRoutes.genreMovies(
                     genre: 'drama',
-                    title: 'Drama',
+                    title: AppLocalizations.of(context)!.sectionDrama,
                   ),
                 ),
               ),
@@ -270,12 +271,12 @@ class _HomeTabBodyState extends State<HomeTabBody> {
               ),
               const SizedBox(height: 24),
               SectionHeader(
-                title: 'Horror',
+                title: AppLocalizations.of(context)!.sectionHorror,
                 onSeeMoreTap: () => Navigator.push(
                   context,
                   AppRoutes.genreMovies(
                     genre: 'horror',
-                    title: 'Horror',
+                    title: AppLocalizations.of(context)!.sectionHorror,
                   ),
                 ),
               ),

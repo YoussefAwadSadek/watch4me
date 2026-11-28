@@ -1,4 +1,5 @@
 import 'package:watch4me/core/theme/app_colors.dart';
+import 'package:watch4me/core/localization/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:watch4me/features/movie_details/domain/entities/cast_entity.dart';
 import 'package:watch4me/features/movie_details/ui/widgets/cast_item.dart';
@@ -20,9 +21,9 @@ class CastSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Cast',
-          style: TextStyle(
+        Text(
+          AppLocalizations.of(context)!.cast,
+          style: const TextStyle(
             color: AppColors.white,
             fontSize: 18,
             fontWeight: FontWeight.bold,

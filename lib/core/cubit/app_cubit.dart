@@ -1,15 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class AppCubit extends Cubit<AppState> {
-  AppCubit() : super(AppState());
+  /// Key under which the chosen language code ('en' or 'ar') is saved.
+  static const String localeKey = 'app_locale';
+
+  AppCubit({Locale locale = const Locale('en')})
+      : super(AppState(locale: locale));
+
+  /// The language saved by [changeLocale], or English the first time.
+  static Future<Locale> savedLocale() async {
+    final prefs = await SharedPreferences.getInstance();
+    return Locale(prefs.getString(localeKey) ?? 'en');
+  }
 
   void changeTheme(ThemeMode theme) {
     emit(state.copyWith(themeMode: theme));
   }
 
   void changeLocale(Locale newLocale) {
+    if (newLocale == state.locale) return;
     emit(state.copyWith(locale: newLocale));
+    // Remember the choice for the next launch.
+    SharedPreferences.getInstance()
+        .then((prefs) => prefs.setString(localeKey, newLocale.languageCode));
   }
 }
 

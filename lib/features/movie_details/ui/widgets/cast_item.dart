@@ -1,4 +1,5 @@
 import 'package:watch4me/core/theme/app_colors.dart';
+import 'package:watch4me/core/localization/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:watch4me/features/movie_details/domain/entities/cast_entity.dart';
 
@@ -45,7 +46,7 @@ class CastItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Name : ${cast.name}',
+                  AppLocalizations.of(context)!.castName(cast.name),
                   style: const TextStyle(
                     color: AppColors.white,
                     fontSize: 14,
@@ -56,7 +57,8 @@ class CastItem extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Character : ${cast.characterName}',
+                  AppLocalizations.of(context)!
+                      .castCharacter(cast.characterName),
                   style: const TextStyle(
                     color: AppColors.white70,
                     fontSize: 13,

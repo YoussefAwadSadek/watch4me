@@ -1,4 +1,5 @@
 import 'package:watch4me/core/theme/app_colors.dart';
+import 'package:watch4me/core/localization/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class MovieSummarySection extends StatelessWidget {
@@ -18,9 +19,9 @@ class MovieSummarySection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Summary',
-          style: TextStyle(
+        Text(
+          AppLocalizations.of(context)!.summary,
+          style: const TextStyle(
             color: AppColors.white,
             fontSize: 18,
             fontWeight: FontWeight.bold,
@@ -29,6 +30,9 @@ class MovieSummarySection extends StatelessWidget {
         const SizedBox(height: 10),
         Text(
           summary,
+          // Plot summaries from the movie API are English: keep them
+          // left-to-right so punctuation stays put in the Arabic layout.
+          textDirection: TextDirection.ltr,
           style: const TextStyle(
             color: AppColors.white70,
             fontSize: 14,

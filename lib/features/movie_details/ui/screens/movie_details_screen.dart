@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:watch4me/core/localization/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:watch4me/core/theme/app_colors.dart';
 import 'package:watch4me/features/movie_details/ui/cubit/movie_details_cubit.dart';
@@ -67,9 +68,9 @@ class MovieDetailsScreen extends StatelessWidget {
                         foregroundColor: AppColors.onPrimary,
                       ),
                       icon: const Icon(Icons.refresh),
-                      label: const Text(
-                        'Retry',
-                        style: TextStyle(fontWeight: FontWeight.bold),
+                      label: Text(
+                        AppLocalizations.of(context)!.tryAgain,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                     ),
                   ],

@@ -40,9 +40,9 @@
 **Your profile**
 
 - Wish list and watch history, synced to your account with Cloud Firestore
-- Edit your name, phone and avatar, or delete the account
+- Edit your name, phone, avatar and language, or delete the account
 
-**Languages:** English. Arabic translations are included, but the language switch on the log-in screen isn't connected yet.
+**Languages:** English and Arabic, with a full right-to-left layout in Arabic. Switch on the log-in and sign-up screens or in Edit profile; the app remembers your choice.
 
 ## Screenshots
 
@@ -83,7 +83,8 @@
 <table>
   <tr>
     <td align="center"><img src="docs/screenshots/13-profile.jpg" width="190" alt="Profile with wish list"><br><sub>Profile</sub></td>
-    <td align="center"><img src="docs/screenshots/14-edit-profile.jpg" width="190" alt="Edit profile"><br><sub>Edit profile</sub></td>
+    <td align="center"><img src="docs/screenshots/14-edit-profile.jpg" width="190" alt="Edit profile with the language switch"><br><sub>Edit profile</sub></td>
+    <td align="center"><img src="docs/screenshots/15-arabic.jpg" width="190" alt="Profile in Arabic, laid out right to left"><br><sub>In Arabic</sub></td>
   </tr>
 </table>
 
@@ -182,7 +183,7 @@ Text is set in [Readex Pro](https://fonts.google.com/specimen/Readex+Pro) (Regul
 flutter test
 ```
 
-Widget tests cover the Connect Firebase screen and shared buttons, and unit tests cover paging on the genre screen (next page, stopping at the end, no duplicates).
+Tests cover the Connect Firebase screen, shared buttons, the language switch (and that the choice is remembered), and paging on the genre screen (next page, stopping at the end, no duplicates).
 
 ## Credits
 

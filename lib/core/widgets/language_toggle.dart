@@ -1,16 +1,43 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:watch4me/core/cubit/app_cubit.dart';
 import 'package:watch4me/core/theme/app_colors.dart';
+import 'package:watch4me/core/utils/app_assets.dart';
+
+/// English / Arabic switch wired to [AppCubit]: shows the current language
+/// and changes it (the choice is remembered across restarts).
+class AppLanguageToggle extends StatelessWidget {
+  const AppLanguageToggle({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<AppCubit, AppState>(
+      builder: (context, state) => LanguageToggleButton(
+        leftFlagPath: AppAssets.flagLeft,
+        rightFlagPath: AppAssets.flagRight,
+        isLeftSelected: state.isEnglish,
+        onToggle: (isEnglish) => context
+            .read<AppCubit>()
+            .changeLocale(Locale(isEnglish ? 'en' : 'ar')),
+      ),
+    );
+  }
+}
 
 class LanguageToggleButton extends StatefulWidget {
   final String leftFlagPath;
   final String rightFlagPath;
   final ValueChanged<bool>? onToggle;
 
+  /// Which flag is selected. When null the toggle keeps its own state.
+  final bool? isLeftSelected;
+
   const LanguageToggleButton({
     super.key,
     required this.leftFlagPath,
     required this.rightFlagPath,
     this.onToggle,
+    this.isLeftSelected,
   });
 
   @override
@@ -18,7 +45,16 @@ class LanguageToggleButton extends StatefulWidget {
 }
 
 class _LanguageToggleButtonState extends State<LanguageToggleButton> {
-  bool _isLeftSelected = true;
+  late bool _isLeftSelected = widget.isLeftSelected ?? true;
+
+  @override
+  void didUpdateWidget(covariant LanguageToggleButton oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final selected = widget.isLeftSelected;
+    if (selected != null && selected != _isLeftSelected) {
+      setState(() => _isLeftSelected = selected);
+    }
+  }
 
   void _toggle() {
     setState(() => _isLeftSelected = !_isLeftSelected);

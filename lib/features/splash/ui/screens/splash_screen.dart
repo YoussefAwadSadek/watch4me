@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:watch4me/core/localization/app_localizations.dart';
 import 'package:animate_do/animate_do.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -97,11 +98,12 @@ class _SplashScreenState extends State<SplashScreen> {
                   );
                 },
                 delay: const Duration(seconds: 2),
-                child: const Padding(
-                  padding: EdgeInsets.only(bottom: 40),
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 40),
                   child: Text(
-                    'Movies, picked for you.',
-                    style: TextStyle(color: AppColors.muted, fontSize: 15),
+                    AppLocalizations.of(context)!.tagline,
+                    style:
+                        const TextStyle(color: AppColors.muted, fontSize: 15),
                   ),
                 ),
               ),

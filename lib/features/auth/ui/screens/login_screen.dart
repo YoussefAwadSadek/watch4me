@@ -176,10 +176,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: 32),
                     Center(
-                      child: LanguageToggleButton(
-                        leftFlagPath: AppAssets.flagLeft,
-                        rightFlagPath: AppAssets.flagRight,
-                      ),
+                      child: AppLanguageToggle(),
                     ),
                     const SizedBox(height: 30),
                   ],

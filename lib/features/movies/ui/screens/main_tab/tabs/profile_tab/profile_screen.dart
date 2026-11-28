@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:watch4me/core/localization/app_localizations.dart';
 import 'package:watch4me/core/app_routes/app_routes.dart';
 import 'package:watch4me/core/services/services_locator.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -21,10 +22,10 @@ class HistoryTab extends StatelessWidget {
       hasScrollBody: false,
       child: Padding(
         padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
-        child: const Center(
+        child: Center(
           child: Text(
-            'No history yet',
-            style: TextStyle(
+            AppLocalizations.of(context)!.noHistoryYet,
+            style: const TextStyle(
               color: AppColors.white,
               fontSize: 18,
             ),
@@ -163,7 +164,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         Expanded(
                           child: buildStatItem(
                             loaded ? '${state.wishlist.length}' : '0',
-                            'Wish list',
+                            AppLocalizations.of(context)!.wishList,
                             Icons.bookmark_rounded,
                           ),
                         ),
@@ -171,7 +172,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         Expanded(
                           child: buildStatItem(
                             loaded ? '${state.history.length}' : '0',
-                            'History',
+                            AppLocalizations.of(context)!.history,
                             Icons.history_rounded,
                           ),
                         ),
@@ -188,7 +189,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Expanded(
                 flex: 3,
                 child: buildButton(
-                  text: 'Edit profile',
+                  text: AppLocalizations.of(context)!.editProfile,
                   icon: Icons.edit_rounded,
                   onPressed: () async {
                     await Navigator.push(context, AppRoutes.updateProfile());
@@ -200,7 +201,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Expanded(
                 flex: 2,
                 child: buildButton(
-                  text: 'Log out',
+                  text: AppLocalizations.of(context)!.logOut,
                   icon: Icons.logout_rounded,
                   isOutlined: true,
                   onPressed: logout,
@@ -353,16 +354,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
       unselectedLabelColor: AppColors.muted,
       labelStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
       unselectedLabelStyle: const TextStyle(fontSize: 15),
-      tabs: const [
+      tabs: [
         Tab(
           height: 64,
-          icon: Icon(Icons.bookmarks_rounded, size: 22),
-          text: 'Wish list',
+          icon: const Icon(Icons.bookmarks_rounded, size: 22),
+          text: AppLocalizations.of(context)!.wishList,
         ),
         Tab(
           height: 64,
-          icon: Icon(Icons.history_rounded, size: 22),
-          text: 'History',
+          icon: const Icon(Icons.history_rounded, size: 22),
+          text: AppLocalizations.of(context)!.history,
         ),
       ],
     );

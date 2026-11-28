@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:watch4me/core/localization/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:watch4me/core/services/services_locator.dart';
 import 'package:watch4me/core/theme/app_colors.dart';
@@ -57,8 +58,8 @@ class _DetailsTopBarState extends State<DetailsTopBar> {
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Log in to save movies to your wish list'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.logInToSaveWishList),
           backgroundColor: AppColors.red,
         ),
       );
@@ -79,8 +80,8 @@ class _DetailsTopBarState extends State<DetailsTopBar> {
             isBookmarked = false;
           });
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Removed from your wish list'),
+            SnackBar(
+              content: Text(AppLocalizations.of(context)!.removedFromWishList),
               duration: Duration(seconds: 2),
             ),
           );
@@ -92,8 +93,8 @@ class _DetailsTopBarState extends State<DetailsTopBar> {
             isBookmarked = true;
           });
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Added to your wish list'),
+            SnackBar(
+              content: Text(AppLocalizations.of(context)!.addedToWishList),
               duration: Duration(seconds: 2),
             ),
           );
@@ -102,8 +103,8 @@ class _DetailsTopBarState extends State<DetailsTopBar> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text("Couldn't update your wish list. Try again."),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.wishListUpdateFailed),
             backgroundColor: AppColors.red,
           ),
         );
@@ -123,7 +124,7 @@ class _DetailsTopBarState extends State<DetailsTopBar> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         _RoundButton(
-          tooltip: 'Back',
+          tooltip: AppLocalizations.of(context)!.back,
           onPressed: () => Navigator.maybePop(context),
           child: const Icon(
             Icons.arrow_back_ios_new_rounded,
@@ -132,7 +133,9 @@ class _DetailsTopBarState extends State<DetailsTopBar> {
           ),
         ),
         _RoundButton(
-          tooltip: isBookmarked ? 'Remove from wish list' : 'Add to wish list',
+          tooltip: isBookmarked
+              ? AppLocalizations.of(context)!.removeFromWishList
+              : AppLocalizations.of(context)!.addToWishList,
           onPressed: isLoadingStatus ? null : _toggleBookmark,
           child: isToggling
               ? const SizedBox(

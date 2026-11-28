@@ -198,4 +198,100 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileScreen => 'Profile Screen';
+
+  // Added for watch4me screens.
+  @override
+  String get sectionAction => 'Action';
+
+  @override
+  String get sectionRomance => 'Romance';
+
+  @override
+  String get sectionDrama => 'Drama';
+
+  @override
+  String get sectionHorror => 'Horror';
+
+  @override
+  String get tagline => 'Movies, picked for you.';
+
+  @override
+  String get wishList => 'Wish list';
+
+  @override
+  String get history => 'History';
+
+  @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get logOut => 'Log out';
+
+  @override
+  String get noHistoryYet => 'No history yet';
+
+  @override
+  String get logInToSaveWishList => 'Log in to save movies to your wish list';
+
+  @override
+  String get addedToWishList => 'Added to your wish list';
+
+  @override
+  String get removedFromWishList => 'Removed from your wish list';
+
+  @override
+  String get wishListUpdateFailed =>
+      'Couldn\'t update your wish list. Try again.';
+
+  @override
+  String get addToWishList => 'Add to wish list';
+
+  @override
+  String get removeFromWishList => 'Remove from wish list';
+
+  @override
+  String get moviesLoadFailed =>
+      'Couldn\'t load movies. Check your connection and try again.';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get noMoviesInGenre => 'No movies in this genre yet.';
+
+  @override
+  String get noTrailer => 'No trailer available for this movie';
+
+  @override
+  String get watch => 'Watch';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get screenshots => 'Screenshots';
+
+  @override
+  String get similar => 'Similar';
+
+  @override
+  String get summary => 'Summary';
+
+  @override
+  String get cast => 'Cast';
+
+  @override
+  String get genres => 'Genres';
+
+  @override
+  String castName(String value) => 'Name: $value';
+
+  @override
+  String castCharacter(String value) => 'Character: $value';
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:watch4me/core/localization/app_localizations.dart';
 import 'package:watch4me/core/app_routes/app_routes.dart';
 import 'package:watch4me/core/theme/app_colors.dart';
 import 'package:watch4me/features/movie_details/domain/entities/movie_details_entity.dart';
@@ -16,7 +17,7 @@ class MovieDetailsHeader extends StatelessWidget {
   void _watchTrailer(BuildContext context) {
     if (movie.ytTrailerCode.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('No trailer available for this movie')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.noTrailer)),
       );
       return;
     }
@@ -185,9 +186,9 @@ class MovieDetailsHeader extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
-            child: const Text(
-              'Watch',
-              style: TextStyle(
+            child: Text(
+              AppLocalizations.of(context)!.watch,
+              style: const TextStyle(
                 color: AppColors.onPrimary,
                 fontSize: 16,
                 fontWeight: FontWeight.bold,

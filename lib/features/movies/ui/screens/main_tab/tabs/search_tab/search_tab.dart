@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:watch4me/core/localization/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:watch4me/core/theme/app_colors.dart';
@@ -68,7 +69,7 @@ class _SearchTabState extends State<SearchTab> {
                         color: AppColors.white,
                       ),
                       decoration: InputDecoration(
-                        hintText: 'Search',
+                        hintText: AppLocalizations.of(context)!.search,
                         hintStyle: const TextStyle(
                           color: AppColors.white,
                           fontSize: 16,

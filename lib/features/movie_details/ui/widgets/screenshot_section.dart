@@ -1,4 +1,5 @@
 import 'package:watch4me/core/theme/app_colors.dart';
+import 'package:watch4me/core/localization/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class ScreenshotSection extends StatelessWidget {
@@ -18,9 +19,9 @@ class ScreenshotSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Screenshots',
-          style: TextStyle(
+        Text(
+          AppLocalizations.of(context)!.screenshots,
+          style: const TextStyle(
             color: AppColors.white,
             fontSize: 18,
             fontWeight: FontWeight.bold,

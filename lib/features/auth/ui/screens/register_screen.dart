@@ -190,10 +190,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               _buildLoginRow(context),
                               const SizedBox(height: 20),
                               Center(
-                                child: LanguageToggleButton(
-                                  leftFlagPath: AppAssets.flagLeft,
-                                  rightFlagPath: AppAssets.flagRight,
-                                ),
+                                child: AppLanguageToggle(),
                               ),
                               const SizedBox(height: 20),
                             ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:watch4me/core/localization/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:watch4me/core/theme/app_colors.dart';
 import 'package:watch4me/features/movies/ui/screens/genre_movies/cubit/genre_movies_cubit.dart';
@@ -26,7 +27,7 @@ class GenreMoviesScreen extends StatelessWidget {
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
-          tooltip: 'Back',
+          tooltip: AppLocalizations.of(context)!.back,
           icon: const Icon(Icons.arrow_back_rounded, color: AppColors.primary),
           onPressed: () => Navigator.pop(context),
         ),
@@ -43,9 +44,8 @@ class GenreMoviesScreen extends StatelessWidget {
         builder: (context, state) {
           if (state is GenreMoviesError) {
             return _Message(
-              text:
-                  "Couldn't load movies. Check your connection and try again.",
-              actionLabel: 'Try again',
+              text: AppLocalizations.of(context)!.moviesLoadFailed,
+              actionLabel: AppLocalizations.of(context)!.tryAgain,
               onAction: () => context.read<GenreMoviesCubit>().load(genre),
             );
           }
@@ -53,7 +53,8 @@ class GenreMoviesScreen extends StatelessWidget {
             return const Center(child: CircularProgressIndicator());
           }
           if (state.movies.isEmpty) {
-            return const _Message(text: 'No movies in this genre yet.');
+            return _Message(
+                text: AppLocalizations.of(context)!.noMoviesInGenre);
           }
           return NotificationListener<ScrollNotification>(
             onNotification: (notification) {

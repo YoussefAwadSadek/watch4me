@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:watch4me/core/localization/app_localizations.dart';
 import 'package:watch4me/core/theme/app_colors.dart';
 import 'package:watch4me/core/widgets/custom_text_field.dart';
 
@@ -32,7 +33,9 @@ class _PasswordTextFieldState extends State<PasswordTextField> {
       obscureText: _isObscured,
       validator: widget.validator,
       suffixIcon: IconButton(
-        tooltip: _isObscured ? 'Show password' : 'Hide password',
+        tooltip: _isObscured
+            ? AppLocalizations.of(context)!.showPassword
+            : AppLocalizations.of(context)!.hidePassword,
         icon: Icon(
           _isObscured
               ? Icons.visibility_off_outlined
