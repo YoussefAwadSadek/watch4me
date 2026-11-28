@@ -1,14 +1,11 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:watch4me/core/app_routes/app_routes.dart';
-import 'package:watch4me/core/services/services_locator.dart';
 import 'package:watch4me/core/theme/app_colors.dart';
-import 'package:watch4me/features/movie_details/domain/usecase/add_bookmark_usecase.dart';
-import 'package:watch4me/features/movie_details/domain/usecase/is_bookmarked_usecase.dart';
-import 'package:watch4me/features/movie_details/domain/usecase/remove_bookmark_usecase.dart';
 import 'package:watch4me/features/movie_details/domain/entities/movie_details_entity.dart';
 
-class MovieDetailsHeader extends StatefulWidget {
+/// Poster, play button, title and Watch button. The back and bookmark
+/// buttons live in DetailsTopBar, pinned above the scrolling page.
+class MovieDetailsHeader extends StatelessWidget {
   final MovieDetailsEntity movie;
 
   const MovieDetailsHeader({
@@ -16,124 +13,22 @@ class MovieDetailsHeader extends StatefulWidget {
     required this.movie,
   });
 
-  @override
-  State<MovieDetailsHeader> createState() => _MovieDetailsHeaderState();
-}
-
-class _MovieDetailsHeaderState extends State<MovieDetailsHeader> {
-  bool isBookmarked = false;
-  bool isLoadingStatus = true;
-  bool isToggling = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _checkBookmarkStatus();
-  }
-
-  @override
-  void didUpdateWidget(covariant MovieDetailsHeader oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.movie.id != widget.movie.id) {
-      _checkBookmarkStatus();
-    }
-  }
-
-  Future<void> _checkBookmarkStatus() async {
-    setState(() {
-      isLoadingStatus = true;
-    });
-
-    final bookmarked = await getIt<IsBookmarkedUseCase>()(widget.movie.id);
-
-    if (mounted) {
-      setState(() {
-        isBookmarked = bookmarked;
-        isLoadingStatus = false;
-      });
-    }
-  }
-
-  Future<void> _toggleBookmark() async {
-    final user = FirebaseAuth.instance.currentUser;
-    if (user == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please log in to bookmark movies'),
-          backgroundColor: AppColors.red,
-        ),
-      );
-      return;
-    }
-
-    if (isToggling) return;
-
-    setState(() {
-      isToggling = true;
-    });
-
-    try {
-      if (isBookmarked) {
-        await getIt<RemoveBookmarkUseCase>()(widget.movie.id);
-        if (mounted) {
-          setState(() {
-            isBookmarked = false;
-          });
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Removed from Watchlist'),
-              duration: Duration(seconds: 2),
-            ),
-          );
-        }
-      } else {
-        await getIt<AddBookmarkUseCase>()(widget.movie);
-        if (mounted) {
-          setState(() {
-            isBookmarked = true;
-          });
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Added to Watchlist'),
-              duration: Duration(seconds: 2),
-            ),
-          );
-        }
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Failed to update bookmark: ${e.toString()}'),
-            backgroundColor: AppColors.red,
-          ),
-        );
-      }
-    } finally {
-      if (mounted) {
-        setState(() {
-          isToggling = false;
-        });
-      }
-    }
-  }
-
-  void _watchTrailer() {
-    if (widget.movie.ytTrailerCode.isEmpty) {
+  void _watchTrailer(BuildContext context) {
+    if (movie.ytTrailerCode.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('No trailer available for this movie')),
       );
       return;
     }
 
-    Navigator.push(context, AppRoutes.trailer(widget.movie.ytTrailerCode));
+    Navigator.push(context, AppRoutes.trailer(movie.ytTrailerCode));
   }
 
   @override
   Widget build(BuildContext context) {
-    final posterUrl = widget.movie.largeCoverImage.isNotEmpty
-        ? widget.movie.largeCoverImage
-        : widget.movie.mediumCoverImage;
+    final posterUrl = movie.largeCoverImage.isNotEmpty
+        ? movie.largeCoverImage
+        : movie.mediumCoverImage;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -170,7 +65,7 @@ class _MovieDetailsHeaderState extends State<MovieDetailsHeader> {
                 ),
               ),
             ),
-            // Top Dark Gradient Overlay for controls visibility
+            // Top Dark Gradient Overlay behind the pinned top bar
             Positioned(
               top: 0,
               left: 0,
@@ -214,51 +109,11 @@ class _MovieDetailsHeaderState extends State<MovieDetailsHeader> {
                 ),
               ),
             ),
-            // Top Bar: Back & Bookmark Buttons
-            Positioned(
-              top: 12,
-              left: 12,
-              right: 12,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  IconButton(
-                    icon: const Icon(
-                      Icons.arrow_back_ios_new_rounded,
-                      color: AppColors.white,
-                      size: 22,
-                    ),
-                    onPressed: () => Navigator.maybePop(context),
-                  ),
-                  IconButton(
-                    icon: isToggling
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: AppColors.yellow,
-                            ),
-                          )
-                        : Icon(
-                            isBookmarked
-                                ? Icons.bookmark
-                                : Icons.bookmark_border,
-                            color: isBookmarked
-                                ? AppColors.yellow
-                                : AppColors.white,
-                            size: 26,
-                          ),
-                    onPressed: _toggleBookmark,
-                  ),
-                ],
-              ),
-            ),
             // Center Play Button Overlay
             Positioned.fill(
               child: Center(
                 child: GestureDetector(
-                  onTap: _watchTrailer,
+                  onTap: () => _watchTrailer(context),
                   child: Container(
                     width: 65,
                     height: 65,
@@ -290,7 +145,7 @@ class _MovieDetailsHeaderState extends State<MovieDetailsHeader> {
               child: Column(
                 children: [
                   Text(
-                    widget.movie.title,
+                    movie.title,
                     textAlign: TextAlign.center,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -301,10 +156,10 @@ class _MovieDetailsHeaderState extends State<MovieDetailsHeader> {
                       height: 1.2,
                     ),
                   ),
-                  if (widget.movie.year > 0) ...[
+                  if (movie.year > 0) ...[
                     const SizedBox(height: 6),
                     Text(
-                      '${widget.movie.year}',
+                      '${movie.year}',
                       style: const TextStyle(
                         color: AppColors.white70,
                         fontSize: 14,
@@ -322,7 +177,7 @@ class _MovieDetailsHeaderState extends State<MovieDetailsHeader> {
         SizedBox(
           height: 48,
           child: ElevatedButton(
-            onPressed: _watchTrailer,
+            onPressed: () => _watchTrailer(context),
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.primary,
               elevation: 0,

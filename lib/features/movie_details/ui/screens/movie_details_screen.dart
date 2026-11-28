@@ -4,6 +4,7 @@ import 'package:watch4me/core/theme/app_colors.dart';
 import 'package:watch4me/features/movie_details/ui/cubit/movie_details_cubit.dart';
 import 'package:watch4me/features/movie_details/ui/cubit/movie_details_state.dart';
 import 'package:watch4me/features/movie_details/ui/widgets/cast_section.dart';
+import 'package:watch4me/features/movie_details/ui/widgets/details_top_bar.dart';
 import 'package:watch4me/features/movie_details/ui/widgets/genres_section.dart';
 import 'package:watch4me/features/movie_details/ui/widgets/movie_details_header.dart';
 import 'package:watch4me/features/movie_details/ui/widgets/movie_rating_section.dart';
@@ -83,37 +84,50 @@ class MovieDetailsScreen extends StatelessWidget {
                 ? movie.descriptionFull
                 : movie.summary;
 
-            return SafeArea(
-              child: SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    MovieDetailsHeader(movie: movie),
-                    const SizedBox(height: 16),
-                    MovieRatingSection(
-                      likeCount: movie.likeCount,
-                      runtime: movie.runtime,
-                      rating: movie.rating,
+            return Stack(
+              children: [
+                SafeArea(
+                  child: SingleChildScrollView(
+                    physics: const BouncingScrollPhysics(),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 12,
                     ),
-                    const SizedBox(height: 24),
-                    ScreenshotSection(screenshots: movie.screenshots),
-                    if (movie.screenshots.isNotEmpty)
-                      const SizedBox(height: 24),
-                    SimilarMoviesSection(movies: state.movieSuggestions),
-                    if (state.movieSuggestions.isNotEmpty)
-                      const SizedBox(height: 24),
-                    MovieSummarySection(summary: summaryText),
-                    const SizedBox(height: 24),
-                    CastSection(castList: movie.cast),
-                    if (movie.cast.isNotEmpty) const SizedBox(height: 24),
-                    GenresSection(genres: movie.genres),
-                    const SizedBox(height: 32),
-                  ],
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        MovieDetailsHeader(movie: movie),
+                        const SizedBox(height: 16),
+                        MovieRatingSection(
+                          likeCount: movie.likeCount,
+                          runtime: movie.runtime,
+                          rating: movie.rating,
+                        ),
+                        const SizedBox(height: 24),
+                        ScreenshotSection(screenshots: movie.screenshots),
+                        if (movie.screenshots.isNotEmpty)
+                          const SizedBox(height: 24),
+                        SimilarMoviesSection(movies: state.movieSuggestions),
+                        if (state.movieSuggestions.isNotEmpty)
+                          const SizedBox(height: 24),
+                        MovieSummarySection(summary: summaryText),
+                        const SizedBox(height: 24),
+                        CastSection(castList: movie.cast),
+                        if (movie.cast.isNotEmpty) const SizedBox(height: 24),
+                        GenresSection(genres: movie.genres),
+                        const SizedBox(height: 32),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
+                // Pinned above the scrolling page: stays put for every movie.
+                SafeArea(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 20, 24, 0),
+                    child: DetailsTopBar(movie: movie),
+                  ),
+                ),
+              ],
             );
           }
 
